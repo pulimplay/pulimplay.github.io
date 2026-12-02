@@ -97,7 +97,7 @@ footer a{color:var(--ama)}
 <div>
 <h1>Brincadeira sem tela, pronta para imprimir hoje.</h1>
 <p class="lead">Kits da Turma do Pulim para a família brincar junto: provas com medalha, missões de detetive e um verão inteiro de aventuras. Um adulto e uma criança já formam o time.</p>
-<a class="btn lar" href="#combo">Quero os 3 kits por R$ 49,90</a>
+<a class="btn lar" href="#combo">Quero os 3 kits + Natal por R$ 49,90</a>
 <div class="chips"><span class="pill">4 a 10 anos</span><span class="pill">materiais da gaveta</span><span class="pill">PDF na hora</span></div>
 </div>
 <div class="hpic">
@@ -136,9 +136,9 @@ footer a{color:var(--ama)}
 <img src="img/combo.webp" alt="Os três kits juntos" loading="lazy">
 <div>
 <p style="font:700 14px Poppins">OFERTA DE LANÇAMENTO</p>
-<h2 style="margin:6px 0 12px">Os 3 kits juntos</h2>
-<p>Olimpíada da Família, Detetives da IA e Férias de Verão: provas, missões e brincadeiras para as férias inteiras.</p>
-<p style="margin-top:16px"><span class="de">R$ 74,70</span></p>
+<h2 style="margin:6px 0 12px">Os 3 kits juntos + Natal de bônus</h2>
+<p>Olimpíada da Família, Detetives da IA e Férias de Verão: provas, missões e brincadeiras para as férias inteiras. <b>De bônus, o Natal de Chinelo: 24 missões até o Natal.</b></p>
+<p style="margin-top:16px"><span class="de">R$ 89,60</span></p>
 <p class="por">R$ 49,90</p>
 <a class="btn noite" data-link="combo" href="#combo" style="margin-top:16px">Quero o combo</a>
 </div>
@@ -193,14 +193,16 @@ footer a{color:var(--ama)}
 
 <script>
 {
-const LINKS={isca:'https://wa.me/5521976862969?text=Oi%21%20Quero%20a%20prova%20gr%C3%A1tis%20da%20Pulim%20Play%20%F0%9F%8E%89',combo:'',olimpiada:'',detetives:'',ferias:'',afiliado:''};
+const LINKS={isca:'https://wa.me/5521976862969?text=Oi%21%20Quero%20a%20prova%20gr%C3%A1tis%20da%20Pulim%20Play%20%F0%9F%8E%89',combo:'https://pay.kiwify.com.br/KYfboFE',olimpiada:'https://pay.kiwify.com.br/THAMYld',detetives:'https://pay.kiwify.com.br/3Vq3rho',ferias:'https://pay.kiwify.com.br/xZ8bUE3',natal:'https://pay.kiwify.com.br/NM63Jbf',afiliado:'https://wa.me/5521976862969?text=Oi%21%20Quero%20ser%20afiliado%20da%20Pulim%20Play'};
 const KITS=[
  {id:'olimpiada',nome:'Olimpíada da Família',idade:'4 a 10 anos · 27 páginas',k:'var(--ver)',k2:'#2f8f3c',preco:'24,90',
   itens:['6 provas com bicho da turma, placar e medalhas','Modos solo, em dupla, em duas casas e a distância','Cartão “Te desafio!” para quem mora longe','Certificado com assinatura do pé']},
  {id:'detetives',nome:'Detetives da IA',idade:'6 a 10 anos · 19 páginas',k:'var(--mar)',k2:'#1f78a8',preco:'29,90',
   itens:['9 missões sem tela para entender a inteligência artificial','A regra da casa: eu primeiro, robô depois','Combinado da família para assinar junto','Guia para os adultos e diploma de detetive']},
  {id:'ferias',nome:'Férias de Verão',idade:'4 a 8 anos · 24 páginas',k:'var(--ama)',k2:'#b07d00',preco:'19,90',
-  itens:['Labirintos, caça-palavras e ligue os pontos','Bingo de férias e caça ao tesouro em casa','3 páginas de colorir com a turma','Diário e certificado de Férias Incríveis']}];
+  itens:['Labirintos, caça-palavras e ligue os pontos','Bingo de férias e caça ao tesouro em casa','3 páginas de colorir com a turma','Diário e certificado de Férias Incríveis']},
+ {id:'natal',nome:'Natal de Chinelo',idade:'4 a 9 anos · 24 missões',k:'var(--lar)',k2:'#c9461a',preco:'14,90',
+  itens:['24 missões, de 1 a 24 de dezembro','A turma prepara a Festa de Natal na Praia do Talon','Missões rápidas e presentes feitos à mão','Grátis no combo dos 3 kits']}];
 document.getElementById('lista').innerHTML=KITS.map(k=>`<article class="kit" style="--k:${k.k};--k2:${k.k2}">
 <div class="pic"><img src="img/kit-${k.id}.webp" alt="Páginas do kit ${k.nome}" loading="lazy"></div>
 <div class="body"><span class="tag">${k.idade}</span><h3>${k.nome}</h3><ul>${k.itens.map(i=>`<li>${i}</li>`).join('')}</ul>
@@ -210,8 +212,8 @@ const BICHOS=[['tiao','Tião','sapo · chinês'],['lele','Lele','golfinha · hav
 document.getElementById('bichos').innerHTML=BICHOS.map(([f,n,s])=>`<div class="bicho"><img src="img/${f}.webp" alt="${n}"><b>${n}</b><span>${s}</span></div>`).join('');
 const FAQ=[['Como recebo o kit?','Logo depois da compra, o link para baixar o PDF chega no seu e-mail. Pode guardar no celular e imprimir quando quiser.'],
  ['Precisa de impressora?','Ajuda, mas não é obrigatório. Muitas provas e missões dá para jogar lendo no celular e anotando num papel qualquer.'],
- ['Posso imprimir mais de uma vez?','Pode, quantas vezes quiser, para a sua família ou para a sua turma da escola. Só não é permitido revender nem compartilhar o arquivo.'],
- ['Para que idade serve?','A Olimpíada vai de 4 a 10 anos, o Detetives de 6 a 10 e o Férias de 4 a 8. Cada página mostra a idade sugerida.'],
+ ['Posso imprimir mais de uma vez?','Pode, quantas vezes quiser, para usar com a sua família. Só não é permitido revender nem compartilhar o arquivo.'],
+ ['Para que idade serve?','A Olimpíada vai de 4 a 10 anos, o Detetives de 6 a 10, o Férias de 4 a 8 e o Natal de Chinelo de 4 a 9. Cada página mostra a idade sugerida.'],
  ['E se eu me arrepender?','Compras pela internet têm 7 dias para desistir, e o pedido é feito direto na Kiwify.'],
  ['Precisa de muito material?','Não. Tudo sai da gaveta: meias, colher, garrafas, papel, lápis e fita.']];
 document.getElementById('faq').innerHTML=FAQ.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
