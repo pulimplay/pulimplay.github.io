@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pulim Play: role pra pular</title>
+<meta name="description" content="Kits da Turma do Pulim em PDF para a família brincar junto longe da tela. 3 kits + Natal de Chinelo de bônus por R$ 49,90.">
+<meta property="og:title" content="Pulim Play · Dá um pulo pra fora da tela">
+<meta property="og:description" content="3 kits de brincadeiras em família + Natal de Chinelo de bônus, por R$ 49,90. PDF para imprimir, chega na hora.">
+<meta property="og:image" content="https://pulimplay.github.io/img/combo.webp">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pulimplay.github.io/pulo/">
+<link rel="preload" as="image" href="../img/tiao.webp">
+<link rel="preload" as="image" href="../img/logo.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%232EC4B6'/%3E%3Ccircle cx='32' cy='32' r='12' fill='%23FFC93C'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* IDEIA: um anúncio chato é invadido pela Turma do Pulim; depois cada rolada é um pulo de amarelinha.
+   A tela é o trampolim: a página termina mandando a família brincar na sala.
+   LAYOUT: cenas em tela cheia, presas enquanto a rolagem conduz a animação. Um mundo visual só (Praia), sem tema escuro. */
+:root{
+  color-scheme:light;
+  --areia:#FFF6E0; --noite:#1B3A4B; --lar:#FF7A45; --ama:#FFC93C; --tur:#2EC4B6; --mar:#3FA7D6; --ver:#6BCB77;
+  --titulo:'Baloo 2',Poppins,system-ui,sans-serif; --texto:Poppins,system-ui,sans-serif;
+  --vh:1vh;
+}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--areia);color:var(--noite);font:16px/1.5 var(--texto);overflow:hidden}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--titulo);font-weight:800;line-height:1.02;text-wrap:balance}
+h2{font-size:clamp(2rem,7.4vw,3.4rem)}
+img{max-width:100%}
+#rola{position:relative;height:100%;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scroll-behavior:auto}
+#rola:focus-visible{outline:3px solid var(--mar);outline-offset:-3px}
+.cena{position:relative;--c:var(--areia)}
+.cena::before{content:"";position:absolute;left:0;right:0;top:-21px;height:22px;z-index:3;pointer-events:none;
+  background:radial-gradient(circle at 50% 100%,var(--c) 11px,transparent 11.5px) 0 0/33px 22px repeat-x}
+#abre::before{display:none}
+body:not(.pronto) #turma::before{display:none}
+.palco{position:sticky;top:0;height:calc(var(--vh)*100);overflow:hidden;display:flex;flex-direction:column;align-items:center;
+  padding:calc(var(--vh)*5) 26px 96px;text-align:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:12px 26px;border-radius:999px;
+  font:700 16px var(--texto);text-decoration:none;border:0;cursor:pointer;color:var(--noite);background:var(--lar);
+  box-shadow:0 5px 0 #c9532a;transition:transform .12s,box-shadow .12s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #c9532a}
+.btn.noite{background:var(--noite);color:#fff;box-shadow:0 5px 0 #0c2230}
+.btn.noite:active{box-shadow:0 1px 0 #0c2230}
+.btn:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--noite);outline-offset:3px;box-shadow:0 0 0 6px #fff}
+.sub{font:500 clamp(1rem,3.9vw,1.2rem)/1.45 var(--texto);max-width:30em}
+
+/* ---------- cena 1: o anúncio chato e a invasão ---------- */
+#abre{height:calc(var(--vh)*100)}
+#abre .palco{padding:0}
+.chato{position:absolute;inset:0;z-index:2;background:#fff;color:#444;font:14px/1.4 Arial,Helvetica,sans-serif;
+  display:grid;place-items:center;padding:24px;
+  --r:0px;--cx:50%;--cy:40%;
+  -webkit-mask-image:radial-gradient(circle at var(--cx) var(--cy),transparent var(--r),#000 calc(var(--r) + 1px));
+          mask-image:radial-gradient(circle at var(--cx) var(--cy),transparent var(--r),#000 calc(var(--r) + 1px))}
+.anuncio{width:min(100%,360px);border:1px solid #bdbdbd;padding:18px;text-align:left;transform-origin:50% 100%}
+.anuncio small{display:block;font-size:10px;letter-spacing:.08em;color:#8a8a8a;margin-bottom:10px}
+.anuncio b{display:block;font:bold 22px Arial,Helvetica,sans-serif;color:#222}
+.anuncio .foto{height:calc(var(--vh)*20);margin:14px 0;background:
+  linear-gradient(to top right,transparent calc(50% - .5px),#c9c9c9 0,#c9c9c9 calc(50% + .5px),transparent 0),
+  linear-gradient(to bottom right,transparent calc(50% - .5px),#c9c9c9 0,#c9c9c9 calc(50% + .5px),transparent 0),#ededed;border:1px solid #c9c9c9}
+.anuncio i{display:inline-block;font-style:normal;margin-top:14px;padding:8px 14px;background:#d6d6d6;color:#555;font-weight:bold;font-size:12px}
+.anuncio u{float:right;margin-top:24px;text-decoration:none;color:#9a9a9a;font-size:11px}
+.hero{position:absolute;inset:0;z-index:1;background:var(--areia)}
+.hero .logo{position:absolute;left:50%;top:calc(var(--vh)*3.5);height:calc(var(--vh)*7.5);transform:translateX(-50%)}
+.hero .txt{position:absolute;left:0;right:0;top:calc(var(--vh)*44);padding:0 26px;display:flex;flex-direction:column;align-items:center;gap:calc(var(--vh)*1.8)}
+.hero h1{font-size:clamp(2.5rem,min(11.5vw,calc(var(--vh)*8.4)),5rem)}
+.hero h1 .pulo{white-space:nowrap}
+.hero h1 .pulo span{display:inline-block}
+.pulo span:nth-child(1){color:var(--lar);transform:translateY(-.02em)}
+.pulo span:nth-child(2){color:var(--tur);transform:translateY(-.16em)}
+.pulo span:nth-child(3){color:var(--mar);transform:translateY(.02em)}
+.pulo span:nth-child(4){color:var(--ver);transform:translateY(-.12em)}
+.atalho{font:600 13px var(--texto);color:var(--noite);margin-top:4px}
+.dica{display:flex;flex-direction:column;align-items:center;gap:6px;font:700 14px var(--texto);letter-spacing:.02em;margin-top:calc(var(--vh)*.5)}
+.bola{width:22px;height:22px;border-radius:50%;background:var(--ama);box-shadow:inset -3px -3px 0 #e6ad1c}
+.heroi{position:absolute;z-index:4;left:50%;top:calc(var(--vh)*14);width:min(56vw,calc(var(--vh)*30));
+  transform:translate(-50%,calc(var(--vh)*-140));pointer-events:none}
+.heroi img{display:block;width:100%;transform-origin:50% 100%}
+.pronto .heroi{transform:translate(-50%,0)}
+.estouro{position:absolute;z-index:3;left:50%;top:calc(var(--vh)*40);width:0;height:0;pointer-events:none}
+.estouro b{position:absolute;width:14px;height:14px;margin:-7px;border-radius:50%;opacity:0}
+.hero .txt>*{opacity:0;transform:translateY(22px);transition:opacity .5s,transform .6s cubic-bezier(.2,1.4,.4,1)}
+.pronto .hero .txt>*{opacity:1;transform:none}
+.pronto .hero .txt>*:nth-child(2){transition-delay:.12s}
+.pronto .hero .txt>*:nth-child(3){transition-delay:.24s}
+
+/* ---------- cena 2: a turma ---------- */
+#turma{height:calc(var(--vh)*220);--c:var(--ama)}
+#turma .palco{background:var(--ama)}
+.pista{position:relative;flex:1;width:100%;max-width:560px;margin-top:calc(var(--vh)*1)}
+.palavra{position:absolute;left:-10%;right:-10%;top:calc(var(--vh)*3);font:800 clamp(4.4rem,26vw,10rem)/1 var(--titulo);color:#fff;opacity:0;white-space:nowrap;pointer-events:none}
+.bicho{position:absolute;left:50%;top:calc(var(--vh)*9);width:min(70vw,440px);height:calc(var(--vh)*36);margin-left:calc(min(70vw,440px)/-2);
+  object-fit:contain;object-position:50% 100%;will-change:transform}
+.ficha{position:absolute;left:0;right:0;top:calc(var(--vh)*47);opacity:0;pointer-events:none}
+.ficha b{display:block;font:800 clamp(2rem,8vw,2.8rem)/1 var(--titulo)}
+.ficha span{font:600 clamp(.95rem,3.8vw,1.1rem) var(--texto)}
+.minis{display:flex;gap:8px;justify-content:center;align-items:center;margin-top:8px}
+.minis i{flex:none;width:clamp(34px,10.5vw,48px);height:clamp(34px,10.5vw,48px);border-radius:50%;background:#fff;display:grid;place-items:center;transform:scale(0);
+  transition:transform .35s cubic-bezier(.2,1.7,.4,1),width .3s,margin .3s}
+.minis i.on{transform:scale(1)}
+.minis i:not(.on){width:0;margin-left:-8px}
+#turma h2{font-size:clamp(1.7rem,6.4vw,3.4rem)}
+.minis img{width:74%;height:74%;object-fit:contain}
+
+/* ---------- cena 3: a gaveta ---------- */
+#gaveta{height:calc(var(--vh)*190);--c:var(--noite)}
+#gaveta .palco{background:var(--noite);color:var(--areia)}
+.gav{position:relative;flex:1;width:min(100%,430px);margin-top:calc(var(--vh)*1)}
+.item{position:absolute;width:clamp(56px,17vw,76px);margin:calc(clamp(56px,17vw,76px)/-2) 0 0 calc(clamp(56px,17vw,76px)/-2);text-align:center;opacity:0;will-change:transform}
+.item svg{display:block;width:100%;height:auto}
+.item span{display:block;font:600 13px var(--texto);margin-top:4px;opacity:0;transition:opacity .25s}
+.item.chegou span{opacity:1}
+.movel{position:absolute;left:50%;bottom:0;width:min(72%,290px);transform:translateX(-50%);height:calc(var(--vh)*21)}
+.movel .corpo{position:absolute;inset:0;background:var(--lar);border-radius:18px 18px 6px 6px}
+.movel .boca{position:absolute;left:7%;right:7%;top:12%;height:38%;background:#0c2230;border-radius:10px}
+.movel .frente{position:absolute;left:7%;right:7%;top:12%;height:38%;background:#ff9166;border-radius:10px;box-shadow:0 4px 0 #c9532a;will-change:transform}
+.movel .baixo{position:absolute;left:7%;right:7%;top:56%;height:34%;background:#ff9166;border-radius:10px;box-shadow:0 4px 0 #c9532a}
+.movel .frente::after,.movel .baixo::after{content:"";position:absolute;left:50%;top:50%;width:34px;height:12px;margin:-6px 0 0 -17px;border-radius:6px;background:var(--ama)}
+
+/* ---------- cena 4: tem 5 minutos? ---------- */
+#jogo{--c:var(--ama);background:var(--ama);padding:calc(var(--vh)*7) 22px calc(var(--vh)*8);display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center}
+.arena{position:relative;width:min(100%,430px);height:300px;background:var(--areia);border-radius:26px;overflow:hidden}
+.balde{position:absolute;top:26px;left:0;width:92px;will-change:transform}
+.balde svg{display:block;width:100%}
+.arena .lele{position:absolute;left:6px;bottom:0;width:104px;transform-origin:50% 100%}
+.arena .meia{position:absolute;left:50%;bottom:16px;width:52px;margin-left:-26px;will-change:transform}
+.aviso{position:absolute;left:0;right:0;top:132px;font:800 2rem var(--titulo);color:var(--lar);opacity:0;pointer-events:none}
+.placar{display:flex;gap:10px;align-items:center;font:700 15px var(--texto)}
+.resultado{font:700 16px var(--texto);min-height:1.5em;margin-top:-8px}
+.placar i{width:18px;height:18px;border-radius:50%;border:3px solid var(--noite)}
+.placar i.sim{background:var(--ver)}.placar i.nao{background:var(--lar)}
+.real{width:min(100%,430px);background:#fff;border-radius:26px;padding:22px 20px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.real h3{font-size:1.7rem}
+.relogio{font:800 3.4rem/1 var(--titulo);font-variant-numeric:tabular-nums}
+.linha{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+
+/* ---------- cena 5: os kits ---------- */
+#kits{height:calc(var(--vh)*360);--c:var(--ver)}
+#kits .palco{background:var(--ver)}
+.kits{position:relative;flex:1;width:100%;max-width:520px}
+.kit{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;gap:calc(var(--vh)*1.2);will-change:transform}
+.kit .capa{flex:1;min-height:0;width:auto;max-width:92%;object-fit:contain}
+.kit .faixa{font:700 13px var(--texto);background:#fff;border-radius:999px;padding:4px 14px}
+.kit h3{font-size:clamp(1.7rem,6.6vw,2.3rem)}
+.kit p{font:500 clamp(.92rem,3.6vw,1.05rem)/1.4 var(--texto);max-width:26em}
+.kit .preco{display:flex;align-items:center;gap:16px}
+.kit .preco b{font:800 2.3rem/1 var(--titulo);white-space:nowrap}
+.kit .preco b small{display:block;font:600 12px var(--texto)}
+
+/* ---------- cena 6: o combo ---------- */
+#combo{height:calc(var(--vh)*210);--c:var(--tur)}
+#combo .palco{background:var(--tur)}
+.junta{position:relative;flex:1;width:100%;max-width:560px;min-height:0}
+.junta img{position:absolute;left:50%;top:50%;will-change:transform}
+.junta .k{width:46%;margin:-25% 0 0 -23%}
+.junta .tudo{width:104%;margin:-30% 0 0 -52%;opacity:0}
+.de{font:600 1.05rem var(--texto);opacity:.85}
+.eco{font:600 15px var(--texto);background:var(--areia);border-radius:999px;padding:4px 14px;font-variant-numeric:tabular-nums}
+.recebe{font:600 13px/1.4 var(--texto);max-width:24em;margin-top:8px}
+.junta .bonus{width:34%;margin:-6% 0 0 18%;opacity:0}
+.selo{position:absolute;right:2%;top:12%;background:var(--lar);color:var(--noite);font:800 15px var(--texto);border-radius:999px;padding:6px 12px;transform:rotate(8deg) scale(0);transition:transform .35s cubic-bezier(.2,1.7,.4,1)}
+.selo.on{transform:rotate(8deg) scale(1)}
+.por{font:800 clamp(3.6rem,17vw,5.4rem)/1 var(--titulo);font-variant-numeric:tabular-nums;white-space:nowrap;transition:color .3s}
+.por.ok{color:var(--noite)}
+
+/* ---------- cena 7: o final ---------- */
+#fim{height:calc(var(--vh)*270);--c:#fff}
+#fim .palco{background:#fff;justify-content:center;gap:calc(var(--vh)*4)}
+.slide{position:relative;width:min(100%,520px);border:1px solid #bdbdbd;padding:calc(var(--vh)*9) 16px;display:grid;place-items:center}
+.slide u{position:absolute;right:10px;bottom:8px;font:11px Arial,sans-serif;color:#9a9a9a;text-decoration:none}
+.fala{font:bold clamp(1.7rem,7.4vw,2.6rem)/1.1 Arial,Helvetica,sans-serif;color:#111;min-height:1.1em;white-space:nowrap}
+.fala.nossa{font:800 clamp(2.5rem,11.5vw,4.4rem)/1 var(--titulo)}
+.fala .cursor{display:inline-block;width:.07em;height:.9em;margin-left:.06em;background:currentColor;vertical-align:-.08em}
+.fala .pingo{display:inline-block;width:.34em;height:.34em;margin-left:.1em;border-radius:50%;background:var(--ama);vertical-align:.02em;will-change:transform}
+.chamada{display:flex;flex-direction:column;align-items:center;gap:14px;opacity:0;pointer-events:none;visibility:hidden}
+.chamada.on{pointer-events:auto;visibility:visible}
+.chamada .sapo{width:min(36vw,150px);margin-bottom:-6px}
+.chamada a.leve{color:var(--areia);font:600 15px var(--texto)}
+.chamada .btn{font-size:18px;min-height:58px;padding:14px 30px}
+
+.perguntas{position:relative;background:var(--areia);padding:56px 22px 30px;max-width:640px;margin:0 auto;text-align:center}
+.perguntas details{background:#fff;border-radius:16px;padding:14px 18px;margin-top:10px;text-align:left}
+.perguntas summary{font:700 16px var(--texto);cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.perguntas summary::-webkit-details-marker{display:none}
+.perguntas summary::after{content:"+";font:800 24px/1 var(--titulo);color:var(--lar)}
+.perguntas details[open] summary::after{content:"–"}
+.perguntas details p{margin-top:8px}
+#rola>.perguntas+footer::before{display:none}
+footer{position:relative;--c:var(--areia);background:var(--areia);padding:44px 26px 120px;text-align:center;font-size:14px}
+footer::before{content:"";position:absolute;left:0;right:0;top:-21px;height:22px;
+  background:radial-gradient(circle at 50% 100%,var(--areia) 11px,transparent 11.5px) 0 0/33px 22px repeat-x}
+footer img{height:46px}
+footer p{margin-top:10px}
+footer a{color:var(--noite);font-weight:600}
+
+/* ---------- amarelinha (navegação) e barra de compra ---------- */
+.amarelinha{position:fixed;z-index:20;right:2px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;opacity:0;transition:opacity .4s;pointer-events:none}
+.pronto .amarelinha{opacity:1;pointer-events:auto}
+.amarelinha button{all:unset;cursor:pointer;width:40px;height:34px;display:grid;place-items:center}
+.amarelinha button::before{content:"";width:12px;height:12px;border-radius:3px;background:#fff;border:2px solid var(--noite)}
+.amarelinha button[aria-current=true]::before{background:var(--lar)}
+.amarelinha .bolinha{position:absolute;left:-2px;top:0;width:11px;height:11px;margin-top:11.5px;border-radius:50%;background:var(--ama);border:2px solid var(--noite);
+  transition:transform .45s cubic-bezier(.3,1.5,.5,1)}
+.barra{position:fixed;z-index:19;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));border:2px solid var(--areia);margin:0 auto;max-width:520px;background:var(--noite);color:var(--areia);border-radius:999px;
+  padding:8px 8px 8px 20px;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  transform:translateY(140%);transition:transform .5s cubic-bezier(.2,1.2,.4,1)}
+.pronto .barra{transform:none}
+.barra.some{transform:translateY(140%)}
+.barra span{font:600 14px/1.2 var(--texto)}
+.barra span b{font:800 1.25rem/1 var(--titulo);white-space:nowrap}
+.barra .btn{min-height:44px;padding:8px 20px;font-size:15px;box-shadow:none}
+
+@keyframes quica{0%,100%{transform:translateY(0) scale(1,1)}45%{transform:translateY(-12px) scale(.96,1.05)}55%{transform:translateY(-12px) scale(.96,1.05)}92%{transform:translateY(0) scale(1.06,.93)}}
+@keyframes desce{0%,100%{transform:translateY(0)}50%{transform:translateY(9px)}}
+.pronto .heroi img,.chamada.on .sapo{animation:quica 2.6s ease-in-out infinite}
+.dica .bola{animation:desce 1.1s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){
+  .pronto .heroi img,.dica .bola,.chamada.on .sapo{animation:none}
+  .hero .txt>*,.barra,.minis i,.amarelinha .bolinha{transition:none}
+}
+@media (max-height:700px){
+  .movel{height:calc(var(--vh)*15)}
+  .item{width:52px;margin:-26px 0 0 -26px}
+  .item span{font-size:12px}
+}
+@media (max-height:680px){
+  .minis,.recebe{display:none}
+}
+@media (max-width:340px){
+  .por{font-size:3.1rem}
+  .kit .preco{gap:10px;padding-right:28px}
+}
+@media (max-height:600px){
+  h2{font-size:min(7.4vw,calc(var(--vh)*5))}
+  .recebe,#gaveta .sub,.minis{display:none}
+  .movel{height:calc(var(--vh)*12)}
+  .item{width:44px;margin:-22px 0 0 -22px}
+  .item span{font-size:11px}
+  .hero .txt{top:calc(var(--vh)*39);gap:calc(var(--vh)*1.2)}
+  .hero .logo{top:calc(var(--vh)*2.5);height:calc(var(--vh)*6.5)}
+  .heroi{top:calc(var(--vh)*13);width:min(48vw,calc(var(--vh)*24))}
+  .hero .txt p{font-size:14px}
+  .dica .bola{display:none}
+}
+@media (max-width:379px){
+  .chamada .btn,#tempo{white-space:nowrap;font-size:16px;padding:14px 20px}
+}
+@media (max-width:899px){
+  .palco>h2,.palco>.sub,.hero .txt,.kit p,.kit h3,.ficha,.real p{padding-right:30px;padding-left:30px}
+  .junta .tudo{width:90%;margin:-26% 0 0 -48%}
+  .junta .bonus{width:30%;margin:-4% 0 0 10%}
+  .selo{right:14%}
+}
+@media (min-width:900px){
+  .palco{padding-bottom:104px}
+  .amarelinha{right:14px}
+}
+</style>
+<noscript><style>
+.chato,.estouro,.dica,.amarelinha,#turma,#gaveta,#jogo,#kits,#combo,#fim{display:none!important}
+.hero .txt>*{opacity:1!important;transform:none!important}.heroi{transform:translate(-50%,0)!important}.barra{transform:none!important}
+#semjs{display:flex!important}
+</style></noscript>
+</head>
+<body>
+<div id="rola" tabindex="0" aria-label="Apresentação da Pulim Play">
+
+<section class="cena" id="abre">
+  <div class="palco">
+    <div class="hero">
+      <img class="logo" src="../img/logo.webp" alt="Pulim Play">
+      <div class="txt">
+        <h1>Dá um <span class="pulo" aria-label="pulo"><span>p</span><span>u</span><span>l</span><span>o</span></span> pra fora da tela.</h1>
+        <p class="sub">Kits da Turma do Pulim para a família brincar junto. A tela é só o trampolim: a brincadeira acontece na sala.</p>
+        <div class="dica"><span>role pra pular</span><span class="bola"></span><a class="atalho" href="#kits" id="atalho">ou vá direto aos kits</a></div>
+      </div>
+    </div>
+    <div class="chato" id="chato" aria-hidden="true">
+      <div class="anuncio" id="anuncio">
+        <small>PUBLICIDADE</small>
+        <b>Kit de atividades em PDF</b>
+        Atividades para imprimir. Entrega por e-mail.
+        <div class="foto"></div>
+        Material pedagógico para crianças de 4 a 10 anos.
+        <br><i>SAIBA MAIS</i><u>1/24</u>
+      </div>
+    </div>
+    <div class="estouro" id="estouro" aria-hidden="true"></div>
+    <div class="heroi" id="heroi"><img src="../img/tiao.webp" alt="Tião, o sapo líder da Turma do Pulim"></div>
+  </div>
+</section>
+
+<section class="cena" id="turma">
+  <div class="palco">
+    <h2>Cada bicho é um pulo em uma língua.</h2>
+    <div class="pista" id="pista"></div>
+    <div class="minis" id="minis" aria-hidden="true"></div>
+  </div>
+</section>
+
+<section class="cena" id="gaveta">
+  <div class="palco">
+    <h2>Você já tem tudo em casa.</h2>
+    <p class="sub" style="margin-top:10px">Regra da gaveta: nada de comprar material. O adulto prepara em 2 minutos.</p>
+    <div class="gav" id="gav">
+      <div class="movel"><div class="corpo"></div><div class="boca"></div><div class="frente" id="frente"></div><div class="baixo"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="cena" id="jogo">
+  <h2>Tem 5 minutos?</h2>
+  <p class="sub">É a primeira prova da Olimpíada da Família: três meias e um balde. Treine o arremesso aqui.</p>
+  <div class="arena" id="arena">
+    <div class="balde" id="balde"><svg viewBox="0 0 100 92" aria-hidden="true"><path d="M14 24C14 2 86 2 86 24" fill="none" stroke="#1B3A4B" stroke-width="5" stroke-linecap="round"/><path d="M10 24h80l-9 58a9 9 0 0 1-9 8H28a9 9 0 0 1-9-8z" fill="#3FA7D6"/><ellipse cx="50" cy="24" rx="40" ry="9" fill="#1f78a8"/><ellipse cx="50" cy="25" rx="33" ry="6" fill="#0c2230"/></svg></div>
+    <div class="aviso" id="aviso" aria-live="polite"></div>
+    <img class="lele" id="lele" src="../img/lele.webp" alt="Lele, a golfinha">
+    <div class="meia" id="meia"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 6h20v24l11 13a9 9 0 0 1-13 12L24 40a8 8 0 0 1-2-6z" fill="#FF7A45"/><rect x="22" y="6" width="20" height="9" rx="2" fill="#2EC4B6"/><circle cx="46" cy="50" r="6" fill="#FFC93C"/></svg></div>
+  </div>
+  <div class="placar" id="placar" aria-label="Arremessos"><i></i><i></i><i></i><span id="conta">0 de 3</span></div>
+  <p class="resultado" id="resultado" aria-live="polite"></p>
+  <button class="btn" id="joga" type="button">Arremessar a meia</button>
+  <div class="real">
+    <h3>Agora vale de verdade.</h3>
+    <p>Na tela é fácil. Pegue 3 meias e 1 balde, ligue o relógio e largue o celular.</p>
+    <div class="relogio" id="relogio" aria-live="off">5:00</div>
+    <div class="linha">
+      <button class="btn noite" id="tempo" type="button">Começar os 5 minutos</button>
+      <a class="btn" data-link="isca" href="https://wa.me/5521976862969?text=Oi%21%20Quero%20a%20prova%20gr%C3%A1tis%20da%20Pulim%20Play%20%F0%9F%8E%89">Quero a prova grátis</a>
+    </div>
+    <p id="recado" style="font-size:14px;min-height:1.5em">A prova grátis chega pelo WhatsApp, com placar para imprimir.</p>
+  </div>
+</section>
+
+<section class="cena" id="kits">
+  <div class="palco">
+    <h2>Escolha a aventura.</h2>
+    <div class="kits" id="lista"></div>
+  </div>
+</section>
+
+<section class="cena" id="combo">
+  <div class="palco">
+    <h2>Ou leve os três, com o Natal de bônus.</h2>
+    <div class="junta" id="junta">
+      <img class="k" src="../img/kit-detetives.webp" alt="">
+      <img class="k" src="../img/kit-ferias.webp" alt="">
+      <img class="k" src="../img/kit-olimpiada.webp" alt="">
+      <img class="tudo" src="../img/combo.webp" alt="Os três kits: Olimpíada da Família, Detetives da IA e Férias de Verão">
+      <img class="bonus" src="../img/kit-natal.webp" alt="De bônus: Natal de Chinelo">
+      <span class="selo" id="selo">bônus de R$ 14,90</span>
+    </div>
+    <p class="de on">de R$ 89,60 por</p>
+    <p class="por ok">R$ 49,90</p>
+    <p class="eco" id="eco">Você economiza R$ <b id="ecoval">39,70</b></p>
+    <a class="btn noite" data-link="combo" href="https://pay.kiwify.com.br/KYfboFE" style="margin-top:8px">Quero o combo</a>
+    <p class="recebe">PDF para imprimir · chega na hora no e-mail · pagamento seguro na Kiwify · 7 dias para desistir</p>
+  </div>
+</section>
+
+<section class="cena" id="fim">
+  <div class="palco" id="fundo">
+    <div class="slide" id="slide">
+      <div class="fala" id="fala" aria-label="E você, pula?"></div>
+      <u id="pag">24/24</u>
+    </div>
+    <div class="chamada" id="chamada">
+      <img class="sapo" src="../img/tiao.webp" alt="">
+      <a class="btn" data-link="combo" href="https://pay.kiwify.com.br/KYfboFE">Quero o combo · R$ 49,90</a>
+      <a class="leve" data-link="isca" href="https://wa.me/5521976862969?text=Oi%21%20Quero%20a%20prova%20gr%C3%A1tis%20da%20Pulim%20Play%20%F0%9F%8E%89">ou comece grátis, com a prova dos 5 minutos</a>
+    </div>
+  </div>
+</section>
+
+<section class="perguntas" id="semjs" style="display:none;flex-direction:column;align-items:center;gap:12px">
+  <h2>3 kits + Natal de bônus por R$ 49,90</h2>
+  <p>Olimpíada da Família, Detetives da IA e Férias de Verão em PDF para imprimir, com o Natal de Chinelo de bônus. Chega na hora no e-mail.</p>
+  <a class="btn" href="https://pay.kiwify.com.br/KYfboFE">Quero o combo · R$ 49,90</a>
+  <a href="https://pulimplay.github.io/">Ver cada kit em detalhe</a>
+</section>
+
+<section class="perguntas" id="perguntas">
+  <h2>Agora, as perguntas de verdade.</h2>
+  <div id="faq"><details><summary>O que eu recebo?</summary><p>Os kits em PDF para imprimir. O link para baixar chega no seu e-mail logo depois do pagamento, na Kiwify.</p></details><details><summary>Precisa de impressora?</summary><p>Ajuda, mas não é obrigatório. Muitas provas e missões dá para jogar lendo no celular e anotando num papel qualquer.</p></details><details><summary>Posso imprimir mais de uma vez?</summary><p>Pode, quantas vezes quiser, para usar com a sua família. Só não é permitido revender nem compartilhar o arquivo.</p></details><details><summary>Para que idade serve?</summary><p>A Olimpíada vai de 4 a 10 anos, o Detetives de 6 a 10, o Férias de 4 a 8 e o Natal de Chinelo de 4 a 9.</p></details><details><summary>E se eu me arrepender?</summary><p>Você tem 7 dias para desistir e recebe o valor de volta. Peça direto na Kiwify ou escreva para pulimplay@golden.football.</p></details></div>
+  <a class="btn" data-link="combo" href="https://pay.kiwify.com.br/KYfboFE" style="margin-top:22px">Quero o combo · R$ 49,90</a>
+</section>
+
+<footer>
+  <img src="../img/logo.webp" alt="Pulim Play">
+  <p>Pulim Play é uma marca da Striker 360 Ltda. Suporte: pulimplay@golden.football</p>
+  <p><a href="https://pulimplay.github.io/">Ver todos os detalhes dos kits</a> · <a href="https://www.instagram.com/pulimplay" target="_blank" rel="noopener">@pulimplay</a></p>
+</footer>
+</div>
+
+<nav class="amarelinha" id="nav" aria-label="Casas da apresentação"><span class="bolinha" id="bolinha"></span></nav>
+<div class="barra" id="barra"><span>3 kits + Natal<br><b>R$ 49,90</b></span><a class="btn" data-link="combo" href="https://pay.kiwify.com.br/KYfboFE">Quero o combo</a></div>
+
+<script>
+{
+const SITE='https://pulimplay.github.io/';
+const LINKS={isca:'https://wa.me/5521976862969?text=Oi%21%20Quero%20a%20prova%20gr%C3%A1tis%20da%20Pulim%20Play%20%F0%9F%8E%89',combo:'https://pay.kiwify.com.br/KYfboFE',olimpiada:'https://pay.kiwify.com.br/THAMYld',detetives:'https://pay.kiwify.com.br/3Vq3rho',ferias:'https://pay.kiwify.com.br/xZ8bUE3',natal:'https://pay.kiwify.com.br/NM63Jbf'};
+const $=id=>document.getElementById(id), R=$('rola');
+const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const lim=(x,a=0,b=1)=>x<a?a:x>b?b:x, mix=(a,b,t)=>a+(b-a)*t;
+const sai=t=>1-Math.pow(1-t,3), vai=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const mola=t=>{const c=1.9;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)};
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const cor0=(a,b,t)=>{const x=rgb(a),y=rgb(b);return `rgb(${x.map((v,i)=>Math.round(mix(v,y[i],t))).join(',')})`};
+const cor=(a,b,t)=>{const k=Math.sin(Math.PI*t)*.45;const m=cor0(a,b,t).match(/\d+/g).map(Number);const w=rgb('#FFF6E0');return `rgb(${m.map((v,i)=>Math.round(mix(v,w[i],k))).join(',')})`};
+const P={areia:'#FFF6E0',noite:'#1B3A4B',lar:'#FF7A45',ama:'#FFC93C',tur:'#2EC4B6',mar:'#3FA7D6',ver:'#6BCB77'};
+
+/* ---------- conteúdo ---------- */
+const TURMA=[
+ ['tiao','Tião','跳','sapo · “pulo” em chinês (tiào)',P.ama],
+ ['bondi','Bondi','bondir','canguru · “pular” em francês',P.tur],
+ ['hops','Hops','hopsen','grilo · “saltitar” em alemão',P.lar],
+ ['pyon','Pyon','ぴょん','coelha · pulo em japonês',P.mar],
+ ['lele','Lele','lele','golfinha · “pular” em havaiano',P.tur],
+ ['ruka','Ruka','kuruka','lêmure · “pular” em suaíli',P.ama],
+ ['jimp','Jimp','JMP','robô · “pule” em código',P.ver]];
+$('pista').innerHTML=TURMA.map(([f,n,w,s])=>`<div class="palavra" aria-hidden="true">${w}</div><img class="bicho" src="../img/${f}.webp" alt="${n}"><div class="ficha"><b>${n}</b><span>${s}</span></div>`).join('');
+$('minis').innerHTML=TURMA.map(([f])=>`<i><img src="../img/${f}.webp" alt=""></i>`).join('');
+const KITS=[
+ ['olimpiada','Olimpíada da Família','4 a 10 anos · 27 páginas','6 provas com medalha e placar. Vale solo, em dupla, em duas casas e a distância.','24,90',P.ver],
+ ['detetives','Detetives da IA','6 a 10 anos · 19 páginas','9 missões sem tela para entender a inteligência artificial. Regra da casa: eu primeiro, robô depois.','29,90',P.mar],
+ ['ferias','Férias de Verão','4 a 8 anos · 24 páginas','Labirintos, bingo em família, caça ao tesouro em casa e um diário do verão inteiro.','19,90',P.ama],
+ ['natal','Natal de Chinelo','4 a 9 anos · 24 missões','24 missões, de 1 a 24 de dezembro, para a turma preparar a Festa de Natal na praia. Vem de bônus no combo.','14,90',P.lar]];
+$('lista').innerHTML=KITS.map(([id,n,i,t,p])=>`<article class="kit"><img class="capa" src="../img/kit-${id}.webp" alt="Páginas do kit ${n}"><span class="faixa">${i}</span><h3>${n}</h3><p>${t}</p><div class="preco"><b>${id==='natal'?'<small>ou grátis no combo</small>':''}R$ ${p}</b><a class="btn noite" data-link="${id}" href="#">Comprar</a></div></article>`).join('');
+const ICONES={
+ meia:'<path d="M22 6h20v24l11 13a9 9 0 0 1-13 12L24 40a8 8 0 0 1-2-6z" fill="#FF7A45"/><rect x="22" y="6" width="20" height="9" rx="2" fill="#FFF6E0"/><circle cx="46" cy="50" r="6" fill="#FFC93C"/>',
+ colher:'<ellipse cx="32" cy="19" rx="12" ry="15" fill="#3FA7D6"/><rect x="29" y="31" width="6" height="29" rx="3" fill="#3FA7D6"/><ellipse cx="29" cy="15" rx="4" ry="6" fill="#8fd0ee"/>',
+ garrafa:'<rect x="26" y="4" width="12" height="8" rx="2" fill="#FFC93C"/><path d="M26 12h12v6c6 3 8 8 8 14v22a6 6 0 0 1-6 6H24a6 6 0 0 1-6-6V32c0-6 2-11 8-14z" fill="#2EC4B6"/><rect x="18" y="36" width="28" height="12" fill="#FFF6E0"/>',
+ papel:'<path d="M14 6h26l10 10v42H14z" fill="#FFF6E0"/><path d="M40 6v10h10z" fill="#FFC93C"/><rect x="20" y="26" width="24" height="4" rx="2" fill="#3FA7D6"/><rect x="20" y="35" width="24" height="4" rx="2" fill="#3FA7D6"/><rect x="20" y="44" width="15" height="4" rx="2" fill="#3FA7D6"/>',
+ 'lápis':'<g transform="rotate(38 32 32)"><rect x="27" y="4" width="10" height="7" rx="2" fill="#FF7A45"/><rect x="27" y="11" width="10" height="36" fill="#FFC93C"/><path d="M27 47h10l-5 13z" fill="#FFF6E0"/><path d="M30 54.6h4L32 60z" fill="#0c2230"/></g>',
+ fita:'<path fill-rule="evenodd" d="M32 8a24 24 0 1 0 0 48 24 24 0 0 0 0-48zm0 14a10 10 0 1 1 0 20 10 10 0 0 1 0-20z" fill="#6BCB77"/><rect x="50" y="26" width="10" height="12" rx="2" fill="#6BCB77"/>'};
+const ALVOS=[[18,8],[50,2],[82,8],[18,30],[50,24],[82,30]];
+Object.entries(ICONES).forEach(([n,s],i)=>{const d=document.createElement('div');d.className='item';d.style.left=ALVOS[i][0]+'%';d.style.top=`calc(${ALVOS[i][1]}% + 44px)`;
+  d.innerHTML=`<svg viewBox="0 0 64 64" role="img" aria-label="${n}">${s}</svg><span>${n}</span>`;$('gav').prepend(d)});
+const QS=location.search&&location.search.length>1?location.search.slice(1):'';
+for(const a of document.querySelectorAll('[data-link]')){const k=a.dataset.link;const u=LINKS[k]||SITE;a.href=QS&&u.includes('kiwify')?u+(u.includes('?')?'&':'?')+QS:u;
+  a.addEventListener('click',()=>{try{ if(window.fbq) fbq('track',k==='isca'?'Lead':'InitiateCheckout',{content_name:k}); (window.dataLayer=window.dataLayer||[]).push({event:'clique',destino:k}); }catch(e){} });}
+
+/* ---------- abertura: o anúncio chato é invadido ---------- */
+const heroi=$('heroi'), chato=$('chato');
+let aberto=false;const relogios=[];
+function abrir(){ if(aberto)return; aberto=true; relogios.forEach(clearTimeout); heroi.getAnimations().forEach(a=>a.cancel());
+  chato.style.display='none'; document.body.classList.add('pronto'); }
+function invasao(){
+  const H=R.clientHeight, W=R.clientWidth;
+  relogios.push(setTimeout(()=>{ heroi.animate([{transform:`translate(-50%,${-1.4*H}px) rotate(-10deg)`},{transform:'translate(-50%,0) rotate(0deg)'}],{duration:430,easing:'cubic-bezier(.6,0,1,.7)',fill:'forwards'}); },560));
+  relogios.push(setTimeout(()=>{ if(aberto)return;
+    heroi.firstElementChild.animate([{transform:'scale(1.22,.72)'},{transform:'scale(.92,1.12)',offset:.35},{transform:'scale(1.05,.95)',offset:.65},{transform:'scale(1,1)'}],{duration:520,easing:'ease-out'});
+    $('anuncio').animate([{transform:'scaleY(1)'},{transform:'scaleY(.86) rotate(-1.5deg)',offset:.25},{transform:'translateY(120%) rotate(9deg)'}],{duration:620,easing:'ease-in',fill:'forwards'});
+    const cores=[P.lar,P.ama,P.tur,P.mar,P.ver]; const e=$('estouro');
+    e.innerHTML=Array.from({length:14},(_,i)=>`<b style="background:${cores[i%5]}"></b>`).join('');
+    [...e.children].forEach((b,i)=>{const a=i/14*6.283+.3, d=90+((i*37)%70); b.animate([{transform:'translate(0,0) scale(.4)',opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d-30}px) scale(1)`,opacity:1,offset:.6},{transform:`translate(${Math.cos(a)*d*1.15}px,${Math.sin(a)*d+40}px) scale(.6)`,opacity:0}],{duration:760,easing:'cubic-bezier(.1,.7,.3,1)'})});
+    const max=Math.hypot(W,H), t0=performance.now();
+    (function abre(t){ if(aberto)return; const k=lim((t-t0)/640); chato.style.setProperty('--r',(sai(k)*max).toFixed(1)+'px'); k<1?requestAnimationFrame(abre):abrir(); })(t0);
+  },990));
+}
+
+/* ---------- motor de rolagem ---------- */
+const cenas=['abre','turma','gaveta','jogo','kits','combo','fim'].map($);
+const nav=$('nav'), bolinha=$('bolinha');
+const NOMES=['Abertura','A Turma','A gaveta','Tem 5 minutos?','Os kits','O combo','E você, pula?'];
+cenas.forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',NOMES[i]);
+  b.onclick=()=>R.scrollTo({top:c.offsetTop+(i?2:0),behavior:calmo?'auto':'smooth'});nav.append(b)});
+let casa=-1;
+function prog(c){const H=R.clientHeight,t=c.offsetHeight-H;return t>0?lim((R.scrollTop-c.offsetTop)/t):0}
+function visivel(c){const H=R.clientHeight,y=R.scrollTop;return y+H>c.offsetTop&&y<c.offsetTop+c.offsetHeight}
+
+const bichos=[...document.querySelectorAll('.bicho')], palavras=[...document.querySelectorAll('.palavra')], fichas=[...document.querySelectorAll('.ficha')], minis=[...$('minis').children];
+const palcoTurma=$('turma').firstElementChild;
+/* a turma se apresenta sozinha, um bicho de cada vez; tocar no palco passa para o próximo */
+let sT=0, tAnt=0, rodaT=false;
+function cenaTurma(){ if(!rodaT){rodaT=true;tAnt=0;requestAnimationFrame(tickTurma)} }
+function tickTurma(t){
+  const c=cenas[1]; if(!visivel(c)){rodaT=false;return}
+  const dt=tAnt?Math.min(t-tAnt,100):0; tAnt=t; const fimT=TURMA.length-.45;
+  if(R.scrollTop>c.offsetTop-R.clientHeight*.25&&sT<fimT) sT=Math.min(fimT,sT+dt/1700);
+  desenhaTurma(sT); requestAnimationFrame(tickTurma);
+}
+palcoTurma.addEventListener('click',e=>{ if(e.target.closest('a,button'))return; sT=Math.min(TURMA.length-.45,Math.floor(sT)+1+.34) });
+minis.forEach((m,k)=>m.addEventListener('click',e=>{e.stopPropagation(); sT=k+.34}));
+function desenhaTurma(s){
+  const n=TURMA.length, atual=lim(Math.floor(s),0,n-1), l0=s-atual;
+  palcoTurma.style.backgroundColor=atual?cor(TURMA[atual-1][4],TURMA[atual][4],lim(l0/.3)):TURMA[0][4];
+  for(let k=0;k<n;k++){ const l=s-k, b=bichos[k]; let x=0,y=0,r=0,o=1;
+    if(k===0&&l<.34){ /* o Tião já chega pulando da abertura */ }
+    if(l<0){y=140;o=0} else if(l<.34&&k>0){const u=l/.34;y=(1-mola(u))*140;r=(1-u)*-14}
+    else if(l>.78&&k<n-1){const u=lim((l-.78)/.22);x=-80*u*u;y=-150*u*u;r=-28*u;o=1-u*u*u}
+    b.style.transform=`translate(${x}%,${y}%) rotate(${r}deg)`; b.style.opacity=o;
+    const v=k===n-1?lim((l-.1)/.2):lim((l-.1)/.2)*lim((.86-l)/.12);
+    palavras[k].style.opacity=v*.7; palavras[k].style.transform=`translateY(${(1-lim(l/.34))*40}px) rotate(-4deg)`;
+    fichas[k].style.opacity=v; fichas[k].style.transform=`translateY(${(1-v)*14}px)`;
+    minis[k].classList.toggle('on',l>.3);
+  }
+}
+const itens=[...document.querySelectorAll('.item')].reverse(), gav=$('gav'), frente=$('frente');
+function cenaGaveta(p){
+  const W=gav.clientWidth,H=gav.clientHeight, ox=W*.5, oy=H-R.clientHeight*.21*.66;
+  frente.style.transform=`translateY(${vai(lim(p/.22))*R.clientHeight*.035}px) scale(${1+vai(lim(p/.22))*.06})`;
+  itens.forEach((el,i)=>{ const t=lim((p-.16-i*.095)/.3), e=sai(t), ax=ALVOS[i][0]/100*W, ay=ALVOS[i][1]/100*H+44;
+    const dx=(ox-ax)*(1-e), dy=(oy-ay)*(1-e)-Math.sin(Math.PI*t)*H*.16;
+    el.style.transform=`translate(${dx}px,${dy}px) rotate(${calmo?0:(1-e)*(i%2?260:-260)}deg) scale(${.25+.75*e})`;
+    el.style.opacity=t>0?1:0; el.classList.toggle('chegou',t>.92); });
+}
+const cartas=[...document.querySelectorAll('.kit')], palcoKits=$('kits').firstElementChild;
+function cenaKits(p){
+  const n=KITS.length, s=p*(n-.4), atual=lim(Math.floor(s),0,n-1);
+  palcoKits.style.backgroundColor=atual?cor(KITS[atual-1][5],KITS[atual][5],lim((s-atual)/.3)):KITS[0][5];
+  cartas.forEach((c,k)=>{ const l=s-k; let x=0,r=0,o=1;
+    if(l<0){x=115;o=0} else if(l<.3&&k>0){const u=sai(l/.3);x=(1-u)*115;r=(1-u)*7}
+    else if(l>.8&&k<n-1){const u=lim((l-.8)/.2);x=-115*u*u;r=-7*u;o=1-u*u}
+    c.style.transform=`translateX(${x}%) rotate(${r}deg)`; c.style.opacity=o; c.style.pointerEvents=k===atual&&o>.5?'auto':'none'; c.style.visibility=o?'visible':'hidden'; });
+}
+const soltos=[...document.querySelectorAll('.junta .k')], tudo=document.querySelector('.junta .tudo'), bonus=document.querySelector('.junta .bonus'), selo=$('selo'), ecoval=$('ecoval');
+function cenaCombo(p){
+  const a=vai(lim(p/.5)), W=$('junta').clientWidth;
+  [[-.3,-11],[.3,11],[0,0]].forEach(([dx,rot],i)=>{ soltos[i].style.transform=`translate(${dx*W*(1-a)}px,${i<2?(1-a)*-14:0}px) rotate(${rot*(1-a)}deg) scale(${mix(1,.78,a)})`; soltos[i].style.opacity=1-lim((p-.42)/.16); });
+  const c=lim((p-.4)/.22); tudo.style.opacity=c*(1-.0*p); tudo.style.transform=`scale(${mix(.8,1,mola(c))})`;
+  const b=lim((p-.6)/.2); bonus.style.opacity=b; bonus.style.transform=`translateY(${(1-sai(b))*-60}px) rotate(${-8+8*sai(b)}deg)`; selo.classList.toggle('on',b>.7);
+
+}
+const fala=$('fala'), slide=$('slide'), fundo=$('fundo'), chamada=$('chamada'), barra=$('barra');
+const A='Alguma pergunta?', B='E você, pula';
+function cenaFim(p){
+  let txt, nossa=false, pingo=false;
+  if(p<.1) txt=A; else if(p<.34) txt=A.slice(0,Math.round(A.length*(1-(p-.1)/.24)));
+  else if(p<.4){txt='';nossa=true}
+  else {nossa=true; const k=lim((p-.4)/.26); txt=B.slice(0,Math.round(B.length*k)); pingo=k>=1}
+  const d=vai(lim((p-.42)/.3));
+  fundo.style.backgroundColor=cor('#ffffff',P.noite,d);
+  slide.style.borderColor=`rgba(189,189,189,${1-d})`; $('pag').style.opacity=1-d;
+  fala.className='fala'+(nossa?' nossa':''); fala.style.color=nossa?cor('#111111',P.areia,d):'#111';
+  const u=lim((p-.76)/.16), salto=u>0?`translateY(${-(u*u)*R.clientHeight*.9}px) scale(${1+u*.4})`:'none';
+  fala.innerHTML=(txt?txt.replace(/</g,''):'')+(pingo?`?<span class="pingo" style="transform:${salto}"></span>`:'<span class="cursor"></span>');
+  const c=lim((p-.74)/.16); chamada.style.opacity=c; chamada.style.transform=`translateY(${(1-sai(c))*30}px)`; chamada.classList.toggle('on',c>.6);
+}
+const ATOS=[null,cenaTurma,cenaGaveta,null,cenaKits,cenaCombo,cenaFim];
+let pedido=false;
+function quadro(){ pedido=false;
+  const meio=R.scrollTop+R.clientHeight*.5; let i=cenas.findIndex(c=>meio<c.offsetTop+c.offsetHeight); if(i<0)i=cenas.length-1;
+  if(i!==casa){casa=i;[...nav.querySelectorAll('button')].forEach((b,k)=>b.setAttribute('aria-current',k===i));bolinha.style.transform=`translateY(${i*34}px)`}
+  cenas.forEach((c,k)=>{ if(ATOS[k]&&visivel(c)) ATOS[k](prog(c)) });
+  const fimP=prog(cenas[6]), naFaq=R.scrollTop+R.clientHeight*.5>cenas[6].offsetTop+cenas[6].offsetHeight;
+  barra.classList.toggle('some',!naFaq&&(casa===0||casa===5||(casa===6&&fimP>.5)));
+  nav.style.visibility=(naFaq||(casa===6&&fimP>.6))?'hidden':'';
+}
+function pede(){ if(!pedido){pedido=true;requestAnimationFrame(quadro)} }
+function mede(){ R.style.setProperty('--vh',R.clientHeight/100+'px'); ATOS.forEach((f,k)=>f&&f(prog(cenas[k]))); pede(); }
+R.addEventListener('scroll',()=>{ if(!aberto&&R.scrollTop>4)abrir(); pede(); },{passive:true});
+addEventListener('resize',mede);
+R.addEventListener('pointerdown',()=>{ if(!aberto)abrir() },{once:true});
+$('atalho').addEventListener('click',e=>{e.preventDefault();abrir();R.scrollTo({top:cenas[4].offsetTop+2,behavior:calmo?'auto':'smooth'})});
+
+/* ---------- o arremesso ---------- */
+const arena=$('arena'), balde=$('balde'), meia=$('meia'), aviso=$('aviso'), joga=$('joga'), pontos=[...$('placar').querySelectorAll('i')], conta=$('conta'), lele=$('lele');
+let fase=0, bx=0, jogadas=[], voando=false, antes=0, rodando=false;
+function laco(t){ if(!visivel(cenas[3])){rodando=false;return}
+  const dt=Math.min(50,t-antes); antes=t; fase+=dt*.0013;
+  const W=arena.clientWidth, amp=(W-92)/2-10; bx=W/2+Math.sin(fase)*amp; balde.style.transform=`translateX(${bx-46}px)`;
+  requestAnimationFrame(laco); }
+function liga(){ if(!rodando&&!calmo){rodando=true;antes=performance.now();requestAnimationFrame(laco)} else if(calmo){bx=arena.clientWidth/2;balde.style.transform=`translateX(${bx-46}px)`} }
+R.addEventListener('scroll',liga,{passive:true});
+function diz(t){ aviso.textContent=t; aviso.animate([{opacity:0,transform:'scale(.6)'},{opacity:1,transform:'scale(1.1)',offset:.25},{opacity:1,transform:'scale(1)',offset:.75},{opacity:0,transform:'scale(1)'}],{duration:900}) }
+joga.onclick=()=>{ if(voando)return;
+  if(jogadas.length>=3){jogadas=[];pontos.forEach(p=>p.className='');conta.textContent='0 de 3';$('resultado').textContent='';joga.textContent='Arremessar a meia';return}
+  voando=true; const sobe=arena.clientHeight-90;
+  const voo=meia.animate([{transform:'translateY(0) rotate(0) scale(1)'},{transform:`translateY(${-sobe}px) rotate(540deg) scale(.72)`}],{duration:calmo?1:560,easing:'cubic-bezier(.2,.7,.5,1)',fill:'forwards'});
+  voo.onfinish=()=>{ const acerto=Math.abs(bx-arena.clientWidth/2)<55; jogadas.push(acerto); pontos[jogadas.length-1].className=acerto?'sim':'nao';
+    const soma=jogadas.filter(Boolean).length; conta.textContent=`${soma} de 3`;
+    if(acerto){ diz('Caiu!'); balde.firstElementChild.animate([{transform:'translateY(0)'},{transform:'translateY(9px)'},{transform:'translateY(0)'}],{duration:300});
+      lele.animate([{transform:'translateY(0)'},{transform:'translateY(-22px) rotate(-6deg)'},{transform:'translateY(0)'}],{duration:480,easing:'ease-out'});
+      meia.animate([{transform:`translateY(${-sobe}px) rotate(540deg) scale(.72)`,opacity:1},{transform:`translateY(${-sobe+26}px) rotate(560deg) scale(.5)`,opacity:0}],{duration:260,fill:'forwards'}); }
+    else { diz('Quase!'); meia.animate([{transform:`translateY(${-sobe}px) rotate(540deg) scale(.72)`,opacity:1},{transform:`translateY(${-sobe-70}px) rotate(700deg) scale(.6)`,opacity:0}],{duration:320,fill:'forwards'}); }
+    setTimeout(()=>{ meia.getAnimations().forEach(a=>a.cancel()); meia.style.opacity=1; voando=false;
+      if(jogadas.length===3){ joga.textContent='Jogar de novo';
+        $('resultado').textContent=soma===3?'3 de 3! Na tela você é craque. E na sala?':soma===0?'0 de 3. Calma: o balde de verdade não foge.':`${soma} de 3. Com meia de verdade é mais divertido.`; } },calmo?200:560); }; };
+
+/* ---------- os 5 minutos de verdade ---------- */
+const relogio=$('relogio'), tempo=$('tempo'); let fimT=0, tique=0;
+function mostra(){ const s=Math.max(0,Math.ceil((fimT-Date.now())/1000)); relogio.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+  if(!s){ clearInterval(tique); tique=0; tempo.textContent='Mais 5 minutos'; $('recado').textContent='Tempo! Quem ganhou a medalha?'; alarme(); solta(); } }
+let som=null, trava=null;
+function alarme(){ try{navigator.vibrate&&navigator.vibrate([300,150,300,150,600])}catch(e){}
+  try{ if(!som)return; [0,.35,.7].forEach((d,i)=>{const o=som.createOscillator(),g=som.createGain();o.frequency.value=i<2?880:1320;o.connect(g);g.connect(som.destination);
+    const t=som.currentTime+d;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.3,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.3);o.start(t);o.stop(t+.32)}) }catch(e){} }
+async function prende(){ try{ trava=await navigator.wakeLock.request('screen') }catch(e){} }
+function solta(){ try{ trava&&trava.release(); trava=null }catch(e){} }
+tempo.onclick=()=>{ try{ som=som||new (window.AudioContext||window.webkitAudioContext)(); som.resume&&som.resume() }catch(e){}
+  if(tique){clearInterval(tique);tique=0;solta();relogio.textContent='5:00';tempo.textContent='Começar os 5 minutos';return}
+  prende();
+  fimT=Date.now()+300000; tique=setInterval(mostra,250); mostra(); tempo.textContent='Parar'; $('recado').textContent='Valendo! Pode largar o celular. A tela fica acesa e toca quando acabar.'; };
+
+/* ---------- começo ---------- */
+mede(); liga();
+if(calmo||R.scrollTop>4) abrir();
+else { const imgs=[heroi.firstElementChild,document.querySelector('.hero .logo')];
+  const pronta=Promise.all(imgs.map(i=>i.decode?i.decode().catch(()=>{}):Promise.resolve()));
+  let foi=false; const vai2=()=>{ if(foi||aberto)return; foi=true; const ok=imgs.every(i=>i.complete&&i.naturalWidth); ok?invasao():abrir(); };
+  pronta.then(vai2); setTimeout(vai2,800); }
+}
+</script>
+</body>
+</html>
