@@ -49,7 +49,7 @@ footer a{color:var(--ama)}
 <div class="caixa" id="alvo">
 <noscript>
 <h3>Baixe seu kit grátis</h3>
-<p style="margin-top:8px"><a href="Detetives-da-IA-Primeira-Missao-4+.pdf">Mirins 4+ (7 páginas)</a> · <a href="Detetives-da-IA-Primeira-Missao-6+.pdf">Investigadores 6+ (8 páginas)</a> · <a href="Detetives-da-IA-Primeira-Missao-8+.pdf">Mestres 8+ (8 páginas)</a></p>
+<p style="margin-top:8px">Ative o JavaScript do navegador para baixar o PDF do kit.</p>
 <p class="obs">Continue a investigação: <a href="https://pay.kiwify.com.br/C4k8T7a" target="_blank" rel="noopener">Mirins 4+ — R$ 19,90</a> · <a href="https://pay.kiwify.com.br/3Vq3rho" target="_blank" rel="noopener">Investigadores 6+ — R$ 19,90</a> · <a href="https://pay.kiwify.com.br/XMFzKna" target="_blank" rel="noopener">Mestres 8+ — R$ 29,90</a>.</p>
 </noscript>
 </div>
@@ -68,6 +68,24 @@ footer a{color:var(--ama)}
 
 <script>
 {
+
+async function baixarPdf(nome, btn){
+ const original=btn.textContent; btn.textContent='Preparando o PDF...'; btn.disabled=true;
+ try{
+  const resp=await fetch(nome.replace(/\.pdf$/,'.b64.txt'));
+  if(!resp.ok) throw new Error('fetch');
+  const b64=(await resp.text()).replace(/\s+/g,'');
+  const bin=atob(b64); const bytes=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
+  const url=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));
+  const a=document.createElement('a'); a.href=url; a.download=nome; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),60000);
+  btn.textContent='Baixar de novo';
+ }catch(e){ btn.textContent='Não deu. Tenta de novo'; }
+ btn.disabled=false;
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pdf]'); if(b) baixarPdf(b.dataset.pdf,b);});
+
 const KITS={
  mirins:{titulo:'Primeira Missão — Mirins 4+',paginas:'7 páginas',pdf:'Detetives-da-IA-Primeira-Missao-4+.pdf',pago:'https://pay.kiwify.com.br/C4k8T7a',pagoNome:'Mirins 4+ (6 missões)',preco:'R$ 19,90'},
  investigadores:{titulo:'Primeira Missão — Investigadores 6+',paginas:'8 páginas',pdf:'Detetives-da-IA-Primeira-Missao-6+.pdf',pago:'https://pay.kiwify.com.br/3Vq3rho',pagoNome:'Investigadores 6+ (9 missões)',preco:'R$ 19,90'},
@@ -78,15 +96,15 @@ if(kit&&KITS[kit]){
  const k=KITS[kit];
  alvo.innerHTML='<h3>'+k.titulo+'</h3>'
  +'<p style="margin-top:8px;color:var(--soft)">'+k.paginas+' · PDF para imprimir</p>'
- +'<div class="botoes"><a class="btn lar" href="'+k.pdf+'">Baixar o PDF grátis</a>'
+ + '<div class="botoes"><button class="btn lar" type="button" data-pdf="'+k.pdf+'">Baixar o PDF grátis</button>'
  +'<a class="btn noite" href="'+k.pago+'" target="_blank" rel="noopener">Continue a investigação — '+k.pagoNome+' · '+k.preco+'</a></div>'
  +'<p class="obs">Imprima só as páginas da missão do dia. As cartas são para recortar, e o resto dá para jogar lendo na tela.</p>';
 }else{
  alvo.innerHTML='<h3>Baixe seu kit grátis</h3>'
  +'<div class="botoes">'
- +'<a class="btn lar" href="Detetives-da-IA-Primeira-Missao-4+.pdf">Mirins 4+ (7 páginas)</a>'
- +'<a class="btn lar" href="Detetives-da-IA-Primeira-Missao-6+.pdf">Investigadores 6+ (8 páginas)</a>'
- +'<a class="btn lar" href="Detetives-da-IA-Primeira-Missao-8+.pdf">Mestres 8+ (8 páginas)</a></div>'
+ +'<button class="btn lar" type="button" data-pdf="Detetives-da-IA-Primeira-Missao-4+.pdf">Mirins 4+ (7 páginas)</button>'
+ +'<button class="btn lar" type="button" data-pdf="Detetives-da-IA-Primeira-Missao-6+.pdf">Investigadores 6+ (8 páginas)</button>'
+ +'<button class="btn lar" type="button" data-pdf="Detetives-da-IA-Primeira-Missao-8+.pdf">Mestres 8+ (8 páginas)</button></div>'
  +'<p class="obs">Continue a investigação: <a href="https://pay.kiwify.com.br/C4k8T7a" target="_blank" rel="noopener">Mirins 4+ — R$ 19,90</a> · <a href="https://pay.kiwify.com.br/3Vq3rho" target="_blank" rel="noopener">Investigadores 6+ — R$ 19,90</a> · <a href="https://pay.kiwify.com.br/XMFzKna" target="_blank" rel="noopener">Mestres 8+ — R$ 29,90</a>.</p>';
 }
 }
