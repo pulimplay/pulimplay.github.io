@@ -27,7 +27,7 @@ img{display:block;max-width:100%;height:auto}.wrap{max-width:1080px;margin:auto;
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 22px;border-radius:999px;background:var(--noite);color:white;text-decoration:none;font-weight:700;text-align:center;box-shadow:0 4px 0 #102b39}
 .btn:focus-visible,.logo:focus-visible,footer a:focus-visible{outline:3px solid var(--ama);outline-offset:4px}
 .nota{font-size:.82rem;margin-top:14px;max-width:43ch}
-.capa{background:rgba(255,255,255,.55);border-radius:24px;padding:10px}
+.capa{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);align-items:center;gap:6px;background:rgba(255,255,255,.55);border-radius:24px;padding:10px}.capa img{width:100%;object-fit:contain}.capa figcaption{grid-column:1/-1;text-align:center;font-size:.82rem;font-weight:600;margin-top:4px}
 .wave{height:18px;background:radial-gradient(circle at 50% 0,var(--tur) 11px,transparent 11.5px) 0 0/33px 18px repeat-x}
 section{padding:clamp(34px,7vw,72px) 0}.descricao{margin-top:16px;max-width:71ch}.kits{display:grid;gap:12px;margin-top:24px}
 .kit{padding:16px 18px;border-radius:18px;background:white;border-inline-start:8px solid var(--cor)}.kit p{margin-top:7px}
@@ -49,7 +49,7 @@ footer{background:var(--noite);color:var(--areia);padding:23px 0;font-size:.85re
     <a class="btn" href="https://pay.kiwify.com.br/KYfboFE">Quero o combo por R$ 49,90</a>
     <p class="nota">PDF na hora. Imprima em casa, em preto e branco. Pague por Pix, boleto ou cartão.</p>
    </div>
-   <figure class="capa"><img src="/img/combo.webp" width="1400" height="900" alt="Capas da Olimpíada da Família, Detetives da IA e Férias de Verão"></figure>
+   <figure class="capa"><img src="/img/combo.webp" width="1400" height="900" alt="Capas da Olimpíada da Família, Detetives da IA e Férias de Verão"><img src="/img/kit-natal.webp" width="897" height="947" alt="Capa oficial do Natal de Chinelo"><figcaption>Os quatro kits incluídos no Combo</figcaption></figure>
   </div>
  </div>
 </header>
