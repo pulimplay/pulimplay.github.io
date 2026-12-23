@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ritual de 7 dias da Turma, grátis · Pulim Play</title>
+<meta name="description" content="Um ritual de 7 dias sem tela, uma missão curta por dia na idade certa. Escolha 4+, 6+ ou 8+, conte o que você quer resolver hoje e baixe grátis.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%233FA7D6'/%3E%3Ccircle cx='32' cy='32' r='12' fill='%23FFC93C'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Mesmo desenho da página inicial: Baloo 2 nos títulos, Poppins no corpo, paleta Praia, faixas com ondinhas. */
+:root{color-scheme:light dark;--bg:light-dark(#FFF6E0,#10232d);--card:light-dark(#ffffff,#183442);--ink:light-dark(#1B3A4B,#FFF6E0);--soft:light-dark(#5B7380,#b9c9cf);
+--lar:#FF7A45;--ama:#FFC93C;--tur:#2EC4B6;--mar:#3FA7D6;--ver:#6BCB77;--noite:#1B3A4B;--areia:#FFF6E0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Baloo 2',Poppins,sans-serif;font-weight:800;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(38px,6.4vw,58px)}h2{font-size:clamp(30px,4.4vw,44px)}h3{font-size:24px}
+p{margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,16px)}
+.band{padding:clamp(36px,5vw,72px) 0;position:relative}
+.wave{height:22px;background:radial-gradient(circle at 50% 0,var(--c) 11px,transparent 11.5px) 0 0/33px 22px repeat-x}
+.wave.up{background:radial-gradient(circle at 50% 100%,var(--c) 11px,transparent 11.5px) 0 0/33px 22px repeat-x}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 24px;border-radius:999px;font:700 16px Poppins;text-decoration:none;border:0;cursor:pointer}
+.btn:focus-visible{outline:3px solid var(--mar);outline-offset:3px}
+.btn.lar{background:var(--lar);color:#fff}.btn.noite{background:var(--noite);color:#fff}.btn.clara{background:#fff;color:var(--noite)}
+.pill{display:inline-block;background:var(--card);border-radius:999px;padding:5px 14px;font:600 13px Poppins}
+/* capa */
+.hero{background:var(--bg);padding-top:20px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.top img{height:44px}.top a{font:600 14px Poppins;color:var(--ink)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px;align-items:center;padding:28px 0 8px}
+.hgrid p.lead{font:500 18px/1.5 Poppins;margin:16px 0 24px;max-width:34em}
+.hpic{position:relative}
+.hpic img.combo{width:100%;height:auto;display:block}
+.hpic .pula{position:absolute;width:15%;animation:pula 2.4s ease-in-out infinite}
+@keyframes pula{0%,100%{transform:translateY(0)}45%{transform:translateY(-14px)}}
+@media(prefers-reduced-motion:reduce){.hpic .pula{animation:none}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+/* cartões */
+.kits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:28px}
+.kit{background:var(--card);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.kit .pic{background:var(--k);padding:18px 18px 0;display:flex;justify-content:center}
+.kit .pic img{width:100%;max-width:330px;height:auto;display:block;margin-bottom:-6px}
+.kit .body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.kit .tag{font:700 13px Poppins;color:var(--k2)}
+.kit ul{margin:0;padding-left:18px;font-size:15px}.kit li{margin:3px 0}
+.kit .price{display:flex;align-items:baseline;gap:8px;margin-top:auto;padding-top:8px}
+.kit .price b{font:800 34px 'Baloo 2',Poppins,sans-serif;white-space:nowrap}
+.kit .price span{font:500 13px Poppins;color:var(--soft)}
+.kit form{margin-top:auto;padding-top:8px}
+.campo{display:flex;flex-wrap:wrap;gap:8px}
+.campo input{flex:1 1 180px;min-width:0;height:48px;border-radius:999px;border:2px solid var(--noite);background:var(--card);color:var(--ink);padding:0 16px;font:500 15px Poppins}
+.campo input:focus-visible{outline:3px solid var(--mar);outline-offset:2px}
+.campo .btn{flex:1 1 auto}
+.kit .continua{font:500 13px/1.6 Poppins;color:var(--soft)}
+.kit .continua a{color:var(--noite);font-weight:700}
+/* como funciona */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:26px}
+.step{background:var(--card);border-radius:18px;padding:20px}
+.step b.n{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--mar);color:#fff;font:800 20px 'Baloo 2',Poppins,sans-serif;margin-bottom:10px}
+/* faq */
+details{background:var(--card);border-radius:16px;padding:16px 20px;margin-top:12px}
+summary{font:700 17px Poppins;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:'+';font:800 24px/1 'Baloo 2',Poppins,sans-serif;color:var(--lar)}
+details[open] summary::after{content:'–'}
+details p{margin-top:10px;color:var(--soft)}
+footer{--c:var(--noite);background:var(--noite);color:var(--areia);padding:34px 0 40px;font-size:14px}
+footer a{color:var(--ama)}
+@media(max-width:860px){.kits,.steps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.hgrid{grid-template-columns:minmax(0,1fr)}.hpic{order:-1}.top a{display:none}}
+.proto{background:var(--noite);color:var(--areia);text-align:center;padding:10px 16px;font:600 14px Poppins}.dor{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.dor button{border:2px solid var(--noite);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 15px;font:600 14px Poppins;cursor:pointer}.dor button[aria-pressed="true"]{background:var(--ama)}.prova{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:26px}.prova div{background:var(--card);border-radius:18px;padding:20px}@media(max-width:860px){.prova{grid-template-columns:minmax(0,1fr)}}</style>
+</head>
+<body>
+<header class="hero">
+<div class="wrap">
+<div class="top"><a href="https://pulimplay.github.io/"><img src="../img/logo.webp" alt="Pulim Play"></a><a href="https://pulimplay.github.io/">Voltar para a página inicial</a></div>
+<div class="hgrid">
+<div>
+<h1>Sete dias, uma missão curta por dia, sem a tela virar guerra.</h1>
+<p class="lead">Você não precisa de mais uma lista gigante de atividades. Precisa saber o que fazer nos próximos 20 minutos, na idade certa e sem preparar quase nada. Escolha a idade, conte o que você quer resolver hoje e comece grátis com a Primeira Missão do Detetives da IA, com o Hops guiando e o Jimp errando com toda a certeza.</p>
+<p style="font-weight:700;margin-top:18px">O que você quer resolver hoje?</p><div class="dor" role="group" aria-label="O que você quer resolver hoje"><button type="button" aria-pressed="false">Tirar da tela sem briga</button><button type="button" aria-pressed="false">Férias sem tédio</button><button type="button" aria-pressed="false">Criança acreditando na IA</button><button type="button" aria-pressed="false">Tempo junto em família</button></div><p id="dor-escolhida" style="margin-top:10px;color:var(--soft);font-size:14px">Sua escolha entra junto do e-mail, para a próxima missão chegar na sua dor e não numa lista qualquer.</p>
+<div class="chips"><span class="pill">Mirins 4+</span><span class="pill">Investigadores 6+</span><span class="pill">Mestres 8+</span><span class="pill">20 minutos por dia</span><span class="pill">quase sem preparo</span><span class="pill">PDF na hora</span></div>
+</div>
+<div class="hpic">
+<img class="combo" src="../img/kit-detetives.webp" alt="Páginas do kit Detetives da IA" width="1400" height="900">
+<img class="pula" src="../img/hops.webp" alt="" style="right:-4%;top:-12%">
+<img class="pula" src="../img/jimp.webp" alt="" style="left:-6%;bottom:-10%;animation-delay:.6s">
+</div>
+</div>
+</div>
+</header>
+
+<div class="wave" style="--c:var(--bg);background-color:var(--mar)"></div>
+<section class="band" style="background:var(--mar);color:#fff">
+<div class="wrap">
+<h2>Escolha a idade e comece o dia 1 grátis</h2>
+<p style="margin-top:10px;opacity:.9">Cada idade tem o seu PDF, sem misturar criança de 4 com criança de 10. Você imprime só a folha do dia, marca no calendário da geladeira e comemora com o selo no fim da missão.</p>
+<div class="kits">
+
+<article class="kit" style="--k:var(--tur);--k2:#0d7a6e">
+<div class="pic"><img src="../img/kit-detetives.webp" alt="Páginas do kit Primeira Missão Mirins 4+" loading="lazy"></div>
+<div class="body"><span class="tag">4+ · 7 páginas · quase sem leitura</span><h3>Primeira Missão, Mirins 4+</h3>
+<ul><li>“O que o Jimp errou na figura?”</li><li>“Céu ou mar?”, 8 cartas para recortar</li><li>“Verdade ou invenção?”</li><li>O adulto lê e faz o Jimp, a criança investiga</li><li>Selo de detetive para comemorar</li></ul>
+<form action="https://formsubmit.co/eduardo@golden.football" method="POST">
+<input type="hidden" name="dor_de_hoje" value="">
+<input type="hidden" name="_subject" value="Ritual 7 dias: Primeira Missão Mirins 4+">
+<input type="hidden" name="_next" value="https://pulimplay.github.io/detetives-gratis/obrigado.html?kit=mirins">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_captcha" value="false">
+<div class="campo">
+<input type="email" name="email" placeholder="Seu melhor e-mail" required autocomplete="email">
+<button class="btn lar" type="submit">Baixar grátis</button>
+</div>
+</form>
+<p class="continua">Gostou? O kit completo <a href="https://pay.kiwify.com.br/C4k8T7a" target="_blank" rel="noopener">Mirins 4+ tem 6 missões, R$ 19,90</a>.</p>
+</div></article>
+
+<article class="kit" style="--k:var(--mar);--k2:#1f78a8">
+<div class="pic"><img src="../img/kit-detetives.webp" alt="Páginas do kit Primeira Missão Investigadores 6+" loading="lazy"></div>
+<div class="body"><span class="tag">6+ · 8 páginas · leitura curta</span><h3>Primeira Missão, Investigadores 6+</h3>
+<ul><li>“O caso da estrela-do-mar”, 12 cartas</li><li>“O Jimp obediente”</li><li>“Verdade ou invenção?”, 6 notícias</li><li>A criança lê, confere e pega o Jimp errando</li><li>Selo de detetive para comemorar</li></ul>
+<form action="https://formsubmit.co/eduardo@golden.football" method="POST">
+<input type="hidden" name="dor_de_hoje" value="">
+<input type="hidden" name="_subject" value="Ritual 7 dias: Primeira Missão Investigadores 6+">
+<input type="hidden" name="_next" value="https://pulimplay.github.io/detetives-gratis/obrigado.html?kit=investigadores">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_captcha" value="false">
+<div class="campo">
+<input type="email" name="email" placeholder="Seu melhor e-mail" required autocomplete="email">
+<button class="btn lar" type="submit">Baixar grátis</button>
+</div>
+</form>
+<p class="continua">Gostou? O kit completo <a href="https://pay.kiwify.com.br/3Vq3rho" target="_blank" rel="noopener">Investigadores 6+ tem 9 missões, R$ 19,90</a>.</p>
+</div></article>
+
+<article class="kit" style="--k:var(--noite);--k2:#FFC93C">
+<div class="pic"><img src="../img/kit-detetives.webp" alt="Páginas do kit Primeira Missão Mestres 8+" loading="lazy"></div>
+<div class="body"><span class="tag">8+ · 8 páginas · desafios extras</span><h3>Primeira Missão, Mestres 8+</h3>
+<ul><li>“Quem treinou o Jimp?”</li><li>“Eu primeiro, Jimp depois”</li><li>“Robô ou gente?” e “Segredo não se conta”</li><li>Para quem já investiga e quer ir mais fundo</li><li>3 selos de detetive para comemorar</li></ul>
+<form action="https://formsubmit.co/eduardo@golden.football" method="POST">
+<input type="hidden" name="dor_de_hoje" value="">
+<input type="hidden" name="_subject" value="Ritual 7 dias: Primeira Missão Mestres 8+">
+<input type="hidden" name="_next" value="https://pulimplay.github.io/detetives-gratis/obrigado.html?kit=mestres">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_captcha" value="false">
+<div class="campo">
+<input type="email" name="email" placeholder="Seu melhor e-mail" required autocomplete="email">
+<button class="btn lar" type="submit">Baixar grátis</button>
+</div>
+</form>
+<p class="continua">Gostou? O kit completo <a href="https://pay.kiwify.com.br/XMFzKna" target="_blank" rel="noopener">Mestres 8+ tem 9 missões, R$ 29,90</a>.</p>
+</div></article>
+
+</div>
+</div>
+</section>
+<div class="wave" style="--c:var(--mar)"></div>
+
+<section class="band">
+<div class="wrap">
+<h2>Veja antes de deixar o e-mail</h2>
+<p style="margin-top:10px;max-width:46em">Nada de promessa solta. A imagem ao lado da idade é de páginas reais do kit, o preparo é imprimir a folha do dia e separar lápis de cor, e o PDF chega na tela seguinte ao e-mail, sem senha e sem cadastro comprido. Funciona também impresso em preto e branco, para não gastar tinta colorida à toa.</p>
+<div class="prova">
+<div><h3>Começa em 2 minutos</h3><p>Imprima a folha do dia, leia a missão em voz alta e deixe a criança investigar. O adulto não precisa virar animador de festa.</p></div>
+<div><h3>Idade certa, sem mistura</h3><p>Mirins 4+ quase sem leitura, Investigadores 6+ com leitura curta e Mestres 8+ com desafios extras. Cada um no seu ritmo.</p></div>
+<div><h3>Primeira compra é por idade</h3><p>Se a criança gostar, o próximo passo é o kit pago da mesma idade, R$ 19,90 nos 4+ e 6+ e R$ 29,90 no 8+. O combo fica para quem já conhece a Turma.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<h2>Como funciona</h2>
+<div class="steps">
+<div class="step"><b class="n">1</b><h3>Idade e dor de hoje</h3><p>Você responde só duas coisas, a idade da criança e o que quer resolver hoje, e deixa o e-mail no cartão da idade certa.</p></div>
+<div class="step"><b class="n">2</b><h3>Dia 1 na geladeira</h3><p>Na próxima tela está o link do PDF. Imprima a folha do dia, faça a missão em uns 20 minutos e marque o calendário.</p></div>
+<div class="step"><b class="n">3</b><h3>Sete dias de ritual</h3><p>Uma missão curta por dia, selo para comemorar e, se a criança pedir mais, o kit pago da mesma idade continua a investigação.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap" style="max-width:860px">
+<h2>Perguntas de quem vai baixar</h2>
+<details><summary>O kit grátis é mesmo grátis?</summary><p>Sim. Você deixa o e-mail, baixa o PDF e usa quantas vezes quiser com a sua família. Só não é permitido revender nem compartilhar o arquivo.</p></details>
+<details><summary>Para que idade serve cada um?</summary><p>Mirins é 4+, para quem ainda não lê sozinho, o adulto lê e joga junto. Investigadores é 6+, com leitura curta. Mestres é 8+, com desafios extras para quem já investiga.</p></details>
+<details><summary>E se tirar a tela virar birra?</summary><p>A missão entra como troca combinada, não como proibição seca. Você avisa antes, mostra a folha do dia e a criança sabe que depois da missão vem o selo. Combinado claro costuma segurar melhor que ameaça.</p></details>
+<details><summary>Como o PDF chega?</summary><p>Você deixa o e-mail no cartão da idade e o link de download aparece na tela seguinte. Guarde o arquivo e imprima quantas vezes quiser para a sua família.</p></details>
+<details><summary>Precisa imprimir tudo?</summary><p>Não. Imprima só as páginas da missão do dia. As cartas são para recortar, e o resto dá para jogar lendo na tela.</p></details>
+</div>
+</section>
+
+<footer>
+<div class="wrap">
+<img src="../img/logo.webp" alt="Pulim Play" style="height:38px;filter:brightness(1.1)">
+<p style="margin-top:12px">Dá um pulo pra fora da tela. Pulim Play é uma marca da Striker 360 Ltda.</p>
+<p style="margin-top:6px">Instagram e TikTok: <a href="https://www.instagram.com/pulimplay">@pulimplay</a> · <a href="https://pulimplay.github.io/">Voltar para a página inicial</a></p>
+</div>
+</footer>
+
+<script>
+document.querySelectorAll('.dor button').forEach(function(b){b.addEventListener('click',function(){
+document.querySelectorAll('.dor button').forEach(function(x){x.setAttribute('aria-pressed','false')});
+b.setAttribute('aria-pressed','true');
+document.querySelectorAll('input[name="dor_de_hoje"]').forEach(function(i){i.value=b.textContent});
+document.getElementById('dor-escolhida').textContent='Escolhido: '+b.textContent+'. Agora escolha a idade abaixo e deixe seu e-mail.';
+});});
+document.querySelectorAll('form').forEach(function(f){f.addEventListener('submit',function(e){
+var dor=f.querySelector('input[name="dor_de_hoje"]').value;
+if(!dor){e.preventDefault();document.getElementById('dor-escolhida').textContent='Escolha uma opção acima para a próxima missão chegar na sua dor.';document.querySelector('.dor').scrollIntoView({behavior:'smooth',block:'center'});}
+});});
+</script>
+</body>
+</html>
